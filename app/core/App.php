@@ -1,4 +1,5 @@
 <?php
+// File: app/core/App.php
 class App {
     private $controller = null;
     private $method = 'index';
@@ -13,7 +14,7 @@ class App {
         $url = $this->parseUrl();
         
         // Tentukan controller name
-        $controllerName = isset($url[0]) ? ucfirst(strtolower($url[0])) . 'Controller' : 'MahasiswaController';
+        $controllerName = isset($url[0]) ? ucfirst(strtolower($url[0])) . 'Controller' : 'KontakController';
         
         // Cek apakah class sudah ada (sudah di-load di index.php)
         if (class_exists($controllerName)) {
@@ -101,3 +102,4 @@ class App {
         exit();
     }
 }
+?>

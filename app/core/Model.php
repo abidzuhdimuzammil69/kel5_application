@@ -1,4 +1,5 @@
 <?php
+// File: app/core/Model.php
 class Model {
     protected $conn;
     protected $table;
@@ -23,3 +24,4 @@ class Model {
         }
     }
 }
+?>

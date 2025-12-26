@@ -1,8 +1,9 @@
 <?php
+// File: test-connection.php
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
-echo "<h2>Test Koneksi Database</h2>";
+echo "<h2>Test Koneksi Database Kontak</h2>";
 
 // Test 1: Cek file exists
 echo "<h3>1. Cek File Exists</h3>";
@@ -43,9 +44,9 @@ try {
         echo "Database: " . Config::$DB_NAME . "<br>";
         
         // Test query
-        $stmt = $conn->query("SELECT COUNT(*) as total FROM mahasiswas");
+        $stmt = $conn->query("SELECT COUNT(*) as total FROM kontaks");
         $result = $stmt->fetch(PDO::FETCH_ASSOC);
-        echo "✅ Total mahasiswa: " . $result['total'] . "<br>";
+        echo "✅ Total kontak: " . $result['total'] . "<br>";
         
     } else {
         echo "❌ Database connection failed<br>";
@@ -57,10 +58,10 @@ try {
 echo "<h3>4. Test Model</h3>";
 try {
     require_once 'app/core/Model.php';
-    require_once 'app/models/Mahasiswa.php';
+    require_once 'app/models/Kontak.php';
     
-    $mahasiswa = new Mahasiswa($conn);
-    $stmt = $mahasiswa->getAll();
+    $kontak = new Kontak($conn);
+    $stmt = $kontak->getAll();
     $data = $stmt->fetchAll(PDO::FETCH_ASSOC);
     
     echo "✅ Model works! Data:<br>";
@@ -71,3 +72,4 @@ try {
 } catch (Exception $e) {
     echo "❌ Model Error: " . $e->getMessage() . "<br>";
 }
+?>

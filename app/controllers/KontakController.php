@@ -1,17 +1,18 @@
 <?php
-class MahasiswaController extends Controller {
+// File: app/controllers/KontakController.php
+class KontakController extends Controller {
     private $service;
 
     public function __construct() {
         $db = (new Database())->getConnection();
-        $mahasiswaModel = new Mahasiswa($db);
-        $this->service = new MahasiswaService($mahasiswaModel);
+        $kontakModel = new Kontak($db);
+        $this->service = new KontakService($kontakModel);
     }
 
     public function index() {
         try {
             $result = $this->service->getAll();
-            $this->success($result, 'Data mahasiswa berhasil diambil');
+            $this->success($result, 'Data kontak berhasil diambil');
         } catch (Exception $e) {
             $this->error('Gagal mengambil data: ' . $e->getMessage(), 500);
         }
@@ -21,9 +22,9 @@ class MahasiswaController extends Controller {
         try {
             $result = $this->service->getById((int)$id);
             if ($result) {
-                $this->success($result, 'Data mahasiswa ditemukan');
+                $this->success($result, 'Data kontak ditemukan');
             } else {
-                $this->error('Data mahasiswa tidak ditemukan', 404);
+                $this->error('Data kontak tidak ditemukan', 404);
             }
         } catch (Exception $e) {
             $this->error('Gagal mengambil data: ' . $e->getMessage(), 500);
@@ -37,7 +38,7 @@ class MahasiswaController extends Controller {
         }
         try {
             $created = $this->service->create($input);
-            $this->success($created, 'Mahasiswa berhasil ditambahkan', 201);
+            $this->success($created, 'Kontak berhasil ditambahkan', 201);
         } catch (Exception $e) {
             $this->error('Error: ' . $e->getMessage(), 500);
         }
@@ -53,7 +54,7 @@ class MahasiswaController extends Controller {
         }
         try {
             $this->service->update((int)$id, $input);
-            $this->success(null, 'Data mahasiswa berhasil diperbarui');
+            $this->success(null, 'Data kontak berhasil diperbarui');
         } catch (Exception $e) {
             $this->error('Error: ' . $e->getMessage(), 500);
         }
@@ -65,9 +66,10 @@ class MahasiswaController extends Controller {
         }
         try {
             $this->service->delete((int)$id);
-            $this->success(null, 'Mahasiswa berhasil dihapus');
+            $this->success(null, 'Kontak berhasil dihapus');
         } catch (Exception $e) {
             $this->error('Error: ' . $e->getMessage(), 500);
         }
     }
 }
+?>

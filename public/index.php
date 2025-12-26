@@ -1,4 +1,5 @@
 <?php
+// File: public/index.php
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
@@ -19,9 +20,9 @@ try {
     require_once '../app/config/Database.php';
     require_once '../app/core/Model.php';
     require_once '../app/core/Controller.php';
-    require_once '../app/models/Mahasiswa.php';
-    require_once '../app/services/MahasiswaService.php';
-    require_once '../app/controllers/MahasiswaController.php';
+    require_once '../app/models/Kontak.php';
+    require_once '../app/services/KontakService.php';
+    require_once '../app/controllers/KontakController.php';
     require_once '../app/core/App.php';
     
     // Start app
@@ -44,3 +45,4 @@ try {
         'line' => $e->getLine()
     ], JSON_PRETTY_PRINT);
 }
+?>

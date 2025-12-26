@@ -1,4 +1,5 @@
 <?php
+// File: test-direct-api.php
 error_reporting(E_ALL);
 ini_set('display_errors', 1);
 
@@ -11,14 +12,14 @@ require_once 'app/config/Config.php';
 require_once 'app/config/Database.php';
 require_once 'app/core/Model.php';
 require_once 'app/core/Controller.php';
-require_once 'app/models/Mahasiswa.php';
-require_once 'app/controllers/MahasiswaController.php';
+require_once 'app/models/Kontak.php';
+require_once 'app/controllers/KontakController.php';
 
 try {
     echo "Files loaded successfully!\n\n";
     
     // Test instantiate controller
-    $controller = new MahasiswaController();
+    $controller = new KontakController();
     echo "Controller instantiated!\n\n";
     
     // Test method exists
@@ -39,3 +40,4 @@ try {
     echo "Line: " . $e->getLine() . "\n";
     echo "\nTrace:\n" . $e->getTraceAsString();
 }
+?>

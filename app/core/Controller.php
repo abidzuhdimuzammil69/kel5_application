@@ -1,4 +1,5 @@
 <?php
+// File: app/core/Controller.php
 class Controller {
     protected function jsonResponse(array $data, int $statusCode = 200): void {
         http_response_code($statusCode);
@@ -29,3 +30,4 @@ class Controller {
         $this->jsonResponse(['success' => false, 'message' => $message], $code);
     }
 }
+?>

@@ -1,18 +1,19 @@
 <?php
-class Mahasiswa extends Model {
+// File: app/models/Kontak.php
+class Kontak extends Model {
     
     public $id;
-    public $nim;
     public $nama;
-    public $jurusan;
+    public $telepon;
+    public $email;
 
     public function __construct($db) {
         parent::__construct($db);
-        $this->table = "mahasiswas";
+        $this->table = "kontaks";
     }
 
     public function getAll() {
-        $query = "SELECT * FROM {$this->table} ORDER BY id ASC";
+        $query = "SELECT * FROM {$this->table} ORDER BY created_at DESC";
         return $this->executeQuery($query);
     }
 
@@ -22,9 +23,9 @@ class Mahasiswa extends Model {
         $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($row) {
-            $this->nim = $row['nim'];
             $this->nama = $row['nama'];
-            $this->jurusan = $row['jurusan'];
+            $this->telepon = $row['telepon'];
+            $this->email = $row['email'];
             return $row;
         }
 
@@ -33,13 +34,13 @@ class Mahasiswa extends Model {
 
     public function create() {
         $query = "INSERT INTO {$this->table} 
-                  (nim, nama, jurusan) 
-                  VALUES (:nim, :nama, :jurusan)";
+                  (nama, telepon, email) 
+                  VALUES (:nama, :telepon, :email)";
 
         $params = [
-            ':nim' => $this->nim,
             ':nama' => $this->nama,
-            ':jurusan' => $this->jurusan
+            ':telepon' => $this->telepon,
+            ':email' => $this->email
         ];
 
         $stmt = $this->executeQuery($query, $params);
@@ -54,16 +55,17 @@ class Mahasiswa extends Model {
 
     public function update() {
         $query = "UPDATE {$this->table} 
-                  SET nim = :nim, 
-                      nama = :nama, 
-                      jurusan = :jurusan
+                  SET nama = :nama, 
+                      telepon = :telepon, 
+                      email = :email,
+                      updated_at = CURRENT_TIMESTAMP
                   WHERE id = :id";
 
         $params = [
             ':id' => $this->id,
-            ':nim' => $this->nim,
             ':nama' => $this->nama,
-            ':jurusan' => $this->jurusan
+            ':telepon' => $this->telepon,
+            ':email' => $this->email
         ];
 
         $stmt = $this->executeQuery($query, $params);
@@ -76,3 +78,4 @@ class Mahasiswa extends Model {
         return $stmt->rowCount() > 0;
     }
 }
+?>

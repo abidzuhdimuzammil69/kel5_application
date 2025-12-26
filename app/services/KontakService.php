@@ -1,54 +1,54 @@
 <?php
+// File: app/services/KontakService.php
+class KontakService {
+    private $kontak; // DAO/Repository
 
-class MahasiswaService {
-    private $mahasiswa; // DAO/Repository
-
-    public function __construct(Mahasiswa $mahasiswa) {
-        $this->mahasiswa = $mahasiswa;
+    public function __construct(Kontak $kontak) {
+        $this->kontak = $kontak;
     }
 
     public function getAll() {
-        $stmt = $this->mahasiswa->getAll();
+        $stmt = $this->kontak->getAll();
         return $stmt->fetchAll(PDO::FETCH_ASSOC);
     }
 
     public function getById(int $id) {
-        $this->mahasiswa->id = $id;
-        return $this->mahasiswa->getById();
+        $this->kontak->id = $id;
+        return $this->kontak->getById();
     }
 
     public function create(array $input) {
-        $this->validateRequired($input, ['nim', 'nama']);
+        $this->validateRequired($input, ['nama', 'telepon']);
         $input = $this->sanitize($input);
-        $this->mahasiswa->nim = $input['nim'];
-        $this->mahasiswa->nama = $input['nama'];
-        $this->mahasiswa->jurusan = $input['jurusan'] ?? null;
-        if ($this->mahasiswa->create()) {
+        $this->kontak->nama = $input['nama'];
+        $this->kontak->telepon = $input['telepon'];
+        $this->kontak->email = $input['email'] ?? null;
+        if ($this->kontak->create()) {
             return [
-                'id' => $this->mahasiswa->id,
-                'nim' => $this->mahasiswa->nim,
-                'nama' => $this->mahasiswa->nama,
-                'jurusan' => $this->mahasiswa->jurusan
+                'id' => $this->kontak->id,
+                'nama' => $this->kontak->nama,
+                'telepon' => $this->kontak->telepon,
+                'email' => $this->kontak->email
             ];
         }
-        throw new Exception('Gagal menambahkan mahasiswa');
+        throw new Exception('Gagal menambahkan kontak');
     }
 
     public function update(int $id, array $input) {
-        $this->validateRequired($input, ['nim', 'nama']);
+        $this->validateRequired($input, ['nama', 'telepon']);
         $input = $this->sanitize($input);
-        $this->mahasiswa->id = $id;
-        $this->mahasiswa->nim = $input['nim'];
-        $this->mahasiswa->nama = $input['nama'];
-        $this->mahasiswa->jurusan = $input['jurusan'] ?? null;
-        if (!$this->mahasiswa->update()) {
+        $this->kontak->id = $id;
+        $this->kontak->nama = $input['nama'];
+        $this->kontak->telepon = $input['telepon'];
+        $this->kontak->email = $input['email'] ?? null;
+        if (!$this->kontak->update()) {
             throw new Exception('Gagal memperbarui data atau data tidak ditemukan');
         }
     }
 
     public function delete(int $id) {
-        $this->mahasiswa->id = $id;
-        if (!$this->mahasiswa->delete()) {
+        $this->kontak->id = $id;
+        if (!$this->kontak->delete()) {
             throw new Exception('Gagal menghapus data atau data tidak ditemukan');
         }
     }
@@ -72,3 +72,4 @@ class MahasiswaService {
         return htmlspecialchars(strip_tags(trim($data)), ENT_QUOTES, 'UTF-8');
     }
 }
+?>

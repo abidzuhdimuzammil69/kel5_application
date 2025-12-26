@@ -1,4 +1,5 @@
 <?php
+// File: app/config/Database.php
 class Database {
     private $host;
     private $db_name;
@@ -39,3 +40,4 @@ class Database {
         return $this->conn;
     }
 }
+?>

@@ -1,4 +1,5 @@
 <?php
+// File: test-htaccess.php
 header("Content-Type: application/json");
 
 $info = [
@@ -11,3 +12,4 @@ $info = [
 ];
 
 echo json_encode($info, JSON_PRETTY_PRINT);
+?>
